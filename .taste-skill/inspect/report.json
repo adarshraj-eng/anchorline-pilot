@@ -1,6 +1,6 @@
 {
  "url": "https://anchorline-pilot-six.vercel.app",
- "at": "2026-12-14T18:19:45.249Z",
+ "at": "2026-12-14T18:21:16.052Z",
  "allow": [],
  "viewports": [
   {
@@ -13,10 +13,10 @@
     0.77
    ],
    "motion": {
-    "elements": 7,
+    "elements": 8,
     "css": 0,
     "transitions": 0,
-    "scripted": 7,
+    "scripted": 8,
     "videos": 0,
     "playingVideos": 0
    },
@@ -28,7 +28,7 @@
     "page": {
      "height": 1538,
      "screens": 1.7,
-     "words": 432,
+     "words": 417,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -74,7 +74,7 @@
     },
     "headings": [
      {
-      "text": "$99,936.31",
+      "text": "$99,934.41",
       "words": 1,
       "chars": 10,
       "lines": 1,
@@ -152,17 +152,17 @@
      "body": {
       "font": "Public Sans",
       "size": 13,
-      "leading": 1.5,
+      "leading": 1.45,
       "weight": 400,
       "tracking": 0,
-      "contrast": 6
+      "contrast": 16.4
      },
-     "measureChars": 91,
+     "measureChars": 88,
      "max": {
       "size": 32,
       "vw": 2.2,
       "font": "Public Sans",
-      "text": "$99,936.31"
+      "text": "$99,934.41"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -172,13 +172,13 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0.01,
-     "centerShare": 0.06,
+     "centerShare": 0.01,
      "smallText": 17
     },
     "eyebrows": [
      {
       "text": "Portfolio value",
-      "above": "$99,936.31",
+      "above": "$99,934.41",
       "upper": false,
       "tracked": false,
       "mono": false,
@@ -210,14 +210,14 @@
      "textColors": [
       {
        "color": "#ececee",
-       "share": 0.45
+       "share": 0.47
       },
       {
        "color": "#8d9096",
-       "share": 0.44
+       "share": 0.41
       },
       {
-       "color": "#6f7278",
+       "color": "#878a91",
        "share": 0.09
       },
       {
@@ -230,32 +230,7 @@
       }
      ],
      "button": null,
-     "lowContrast": [
-      {
-       "text": "Practice money only. Not investment advi",
-       "ratio": 3.8,
-       "need": 4.5,
-       "size": 12,
-       "fg": "#6f7278",
-       "bg": "#131415"
-      },
-      {
-       "text": "Practice account with pretend money, run",
-       "ratio": 3.8,
-       "need": 4.5,
-       "size": 12,
-       "fg": "#6f7278",
-       "bg": "#131415"
-      },
-      {
-       "text": "10% cap",
-       "ratio": 4,
-       "need": 4.5,
-       "size": 12,
-       "fg": "#6f7278",
-       "bg": "#0d0e0f"
-      }
-     ]
+     "lowContrast": []
     },
     "buttons": {
      "count": 0,
@@ -332,7 +307,7 @@
       "height": 169,
       "words": 39,
       "media": 0,
-      "middle": 166,
+      "middle": 162,
       "heading": {
        "text": "The five sessions",
        "size": 16,
@@ -355,7 +330,7 @@
       "height": 401,
       "words": 194,
       "media": 0,
-      "middle": 65,
+      "middle": 63,
       "heading": {
        "text": "Latest trades",
        "size": 16,
@@ -455,8 +430,8 @@
      "ragged": [],
      "voids": [
       {
-       "gap": 93,
-       "at": 688,
+       "gap": 100,
+       "at": 682,
        "panel": "News sources, by trust"
       }
      ]
@@ -493,8 +468,8 @@
     "numbers": {
      "cells": 15,
      "leftAligned": 0,
-     "figures": 20,
-     "tabularShare": 0,
+     "figures": 21,
+     "tabularShare": 1,
      "kpiMax": 32
     },
     "rows": {
@@ -504,7 +479,7 @@
     "chartHues": 2,
     "placeholders": [],
     "type": {
-     "under13": 0.4,
+     "under13": 0.41,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -537,14 +512,14 @@
    "screens": 3,
    "filled": [
     0.87,
-    0.9,
+    0.83,
     0.9
    ],
    "motion": {
-    "elements": 7,
+    "elements": 8,
     "css": 0,
     "transitions": 0,
-    "scripted": 7,
+    "scripted": 8,
     "videos": 0,
     "playingVideos": 0
    },
@@ -554,9 +529,9 @@
      "h": 1024
     },
     "page": {
-     "height": 2660,
+     "height": 2684,
      "screens": 2.6,
-     "words": 419,
+     "words": 404,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -602,7 +577,7 @@
     },
     "headings": [
      {
-      "text": "$99,936.31",
+      "text": "$99,934.89",
       "words": 1,
       "chars": 10,
       "lines": 1,
@@ -681,17 +656,17 @@
      "body": {
       "font": "Public Sans",
       "size": 13,
-      "leading": 1.5,
+      "leading": 1.45,
       "weight": 400,
       "tracking": 0,
-      "contrast": 6
+      "contrast": 16.4
      },
-     "measureChars": 49,
+     "measureChars": 46,
      "max": {
       "size": 32,
       "vw": 4.2,
       "font": "Public Sans",
-      "text": "$99,936.31"
+      "text": "$99,934.89"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -701,13 +676,13 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0.01,
-     "centerShare": 0.06,
+     "centerShare": 0.01,
      "smallText": 15
     },
     "eyebrows": [
      {
       "text": "Portfolio value",
-      "above": "$99,936.31",
+      "above": "$99,934.89",
       "upper": false,
       "tracked": false,
       "mono": false,
@@ -739,19 +714,19 @@
      "textColors": [
       {
        "color": "#ececee",
-       "share": 0.46
+       "share": 0.48
       },
       {
        "color": "#8d9096",
-       "share": 0.44
+       "share": 0.42
       },
       {
-       "color": "#6f7278",
+       "color": "#878a91",
        "share": 0.07
       },
       {
        "color": "#e5566f",
-       "share": 0.02
+       "share": 0.03
       },
       {
        "color": "#3fb27f",
@@ -759,24 +734,7 @@
       }
      ],
      "button": null,
-     "lowContrast": [
-      {
-       "text": "Practice account with pretend money, run",
-       "ratio": 3.8,
-       "need": 4.5,
-       "size": 12,
-       "fg": "#6f7278",
-       "bg": "#131415"
-      },
-      {
-       "text": "10% cap",
-       "ratio": 4,
-       "need": 4.5,
-       "size": 12,
-       "fg": "#6f7278",
-       "bg": "#0d0e0f"
-      }
-     ]
+     "lowContrast": []
     },
     "buttons": {
      "count": 0,
@@ -823,7 +781,7 @@
        "count": 5,
        "iconTopped": false,
        "rounded": true,
-       "top": 1569
+       "top": 1556
       }
      ]
     },
@@ -849,7 +807,7 @@
      "w": 768,
      "h": 1024
     },
-    "pageH": 2660,
+    "pageH": 2684,
     "margins": {
      "left": 16,
      "right": 37
@@ -862,16 +820,16 @@
       "height": 326,
       "words": 33,
       "media": 0,
-      "middle": 196,
+      "middle": 172,
       "heading": {
-       "text": "$99,936.31",
+       "text": "$99,934.89",
        "size": 32,
        "tag": "span"
       },
       "left": 37,
-      "right": 242,
+      "right": 239,
       "textLeft": 37,
-      "textRight": 242,
+      "textRight": 239,
       "fullBleed": false,
       "footer": false,
       "hero": true,
@@ -915,9 +873,9 @@
        "tag": "b"
       },
       "left": 37,
-      "right": 202,
+      "right": 200,
       "textLeft": 37,
-      "textRight": 202,
+      "textRight": 200,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -931,7 +889,7 @@
       "height": 232,
       "words": 29,
       "media": 0,
-      "middle": 105,
+      "middle": 104,
       "heading": {
        "text": "Open positions",
        "size": 16,
@@ -951,10 +909,10 @@
       "sel": "section.card.span5",
       "tag": "section",
       "top": 1348,
-      "height": 148,
-      "words": 28,
+      "height": 135,
+      "words": 13,
       "media": 0,
-      "middle": 0,
+      "middle": 451,
       "heading": {
        "text": "News sources, by trust",
        "size": 16,
@@ -973,7 +931,7 @@
      {
       "sel": "section.card.span12",
       "tag": "section",
-      "top": 1512,
+      "top": 1499,
       "height": 379,
       "words": 39,
       "media": 0,
@@ -996,11 +954,11 @@
      {
       "sel": "section.card.span12",
       "tag": "section",
-      "top": 1907,
-      "height": 585,
+      "top": 1894,
+      "height": 623,
       "words": 194,
       "media": 0,
-      "middle": 35,
+      "middle": 30,
       "heading": {
        "text": "Latest trades",
        "size": 16,
@@ -1080,13 +1038,7 @@
      "panels": 7,
      "firstScreen": 3,
      "ragged": [],
-     "voids": [
-      {
-       "gap": 45,
-       "at": 1388,
-       "panel": "News sources, by trust"
-      }
-     ]
+     "voids": []
     },
     "tiles": 0,
     "panels": {
@@ -1120,8 +1072,8 @@
     "numbers": {
      "cells": 15,
      "leftAligned": 0,
-     "figures": 20,
-     "tabularShare": 0,
+     "figures": 21,
+     "tabularShare": 1,
      "kpiMax": 32
     },
     "rows": {
@@ -1131,7 +1083,7 @@
     "chartHues": 2,
     "placeholders": [],
     "type": {
-     "under13": 0.4,
+     "under13": 0.41,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -1165,15 +1117,15 @@
    "filled": [
     0.85,
     0.93,
-    0.93,
+    0.86,
     0.92,
     0.86
    ],
    "motion": {
-    "elements": 7,
+    "elements": 8,
     "css": 0,
     "transitions": 0,
-    "scripted": 7,
+    "scripted": 8,
     "videos": 0,
     "playingVideos": 0
    },
@@ -1183,9 +1135,9 @@
      "h": 844
     },
     "page": {
-     "height": 3656,
+     "height": 3604,
      "screens": 4.3,
-     "words": 419,
+     "words": 404,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -1252,7 +1204,7 @@
       "kind": "heading"
      },
      {
-      "text": "$99,936.31",
+      "text": "$99,938.62",
       "words": 1,
       "chars": 10,
       "lines": 1,
@@ -1273,7 +1225,7 @@
       "kind": "heading"
      },
      {
-      "text": "-$63.69",
+      "text": "-$61.38",
       "words": 1,
       "chars": 7,
       "lines": 1,
@@ -1415,17 +1367,17 @@
      "body": {
       "font": "Public Sans",
       "size": 13,
-      "leading": 1.5,
+      "leading": 1.45,
       "weight": 400,
       "tracking": 0,
-      "contrast": 6
+      "contrast": 16.4
      },
      "measureChars": 19,
      "max": {
       "size": 32,
       "vw": 8.2,
       "font": "Public Sans",
-      "text": "$99,936.31"
+      "text": "$99,938.62"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -1435,13 +1387,13 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0.01,
-     "centerShare": 0.06,
+     "centerShare": 0.01,
      "smallText": 15
     },
     "eyebrows": [
      {
       "text": "Portfolio value",
-      "above": "$99,936.31",
+      "above": "$99,938.62",
       "upper": false,
       "tracked": false,
       "mono": false,
@@ -1473,19 +1425,19 @@
      "textColors": [
       {
        "color": "#ececee",
-       "share": 0.46
+       "share": 0.48
       },
       {
        "color": "#8d9096",
-       "share": 0.44
+       "share": 0.42
       },
       {
-       "color": "#6f7278",
+       "color": "#878a91",
        "share": 0.07
       },
       {
        "color": "#e5566f",
-       "share": 0.02
+       "share": 0.03
       },
       {
        "color": "#3fb27f",
@@ -1493,24 +1445,7 @@
       }
      ],
      "button": null,
-     "lowContrast": [
-      {
-       "text": "Practice account with pretend money, run",
-       "ratio": 3.8,
-       "need": 4.5,
-       "size": 12,
-       "fg": "#6f7278",
-       "bg": "#131415"
-      },
-      {
-       "text": "10% cap",
-       "ratio": 4,
-       "need": 4.5,
-       "size": 12,
-       "fg": "#6f7278",
-       "bg": "#0d0e0f"
-      }
-     ]
+     "lowContrast": []
     },
     "buttons": {
      "count": 0,
@@ -1554,7 +1489,7 @@
        "count": 5,
        "iconTopped": false,
        "rounded": true,
-       "top": 1548
+       "top": 1496
       }
      ]
     },
@@ -1584,7 +1519,7 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 3656,
+    "pageH": 3604,
     "margins": {
      "left": 16,
      "right": 37
@@ -1620,16 +1555,16 @@
       "height": 326,
       "words": 33,
       "media": 0,
-      "middle": 7,
+      "middle": 0,
       "heading": {
-       "text": "$99,936.31",
+       "text": "$99,938.62",
        "size": 32,
        "tag": "span"
       },
       "left": 37,
-      "right": 53,
+      "right": 50,
       "textLeft": 37,
-      "textRight": 53,
+      "textRight": 50,
       "fullBleed": false,
       "footer": false,
       "hero": true,
@@ -1709,10 +1644,10 @@
       "sel": "section.card.span5",
       "tag": "section",
       "top": 1265,
-      "height": 187,
-      "words": 28,
+      "height": 135,
+      "words": 13,
       "media": 0,
-      "middle": 0,
+      "middle": 73,
       "heading": {
        "text": "News sources, by trust",
        "size": 16,
@@ -1731,7 +1666,7 @@
      {
       "sel": "section.card.span12",
       "tag": "section",
-      "top": 1467,
+      "top": 1415,
       "height": 403,
       "words": 39,
       "media": 0,
@@ -1754,9 +1689,9 @@
      {
       "sel": "section.card.span12",
       "tag": "section",
-      "top": 1886,
+      "top": 1834,
       "height": 1584,
-      "words": 185,
+      "words": 182,
       "media": 0,
       "middle": 24,
       "heading": {
@@ -1814,7 +1749,7 @@
     "topbar": null,
     "canvas": {
      "left": 16,
-     "right": -98
+     "right": -113
     },
     "hero": {
      "text": "Overview",
@@ -1838,13 +1773,7 @@
      "panels": 7,
      "firstScreen": 3,
      "ragged": [],
-     "voids": [
-      {
-       "gap": 45,
-       "at": 1305,
-       "panel": "News sources, by trust"
-      }
-     ]
+     "voids": []
     },
     "tiles": 0,
     "panels": {
@@ -1878,8 +1807,8 @@
     "numbers": {
      "cells": 15,
      "leftAligned": 0,
-     "figures": 20,
-     "tabularShare": 0,
+     "figures": 21,
+     "tabularShare": 1,
      "kpiMax": 32
     },
     "rows": {
@@ -1889,7 +1818,7 @@
     "chartHues": 2,
     "placeholders": [],
     "type": {
-     "under13": 0.4,
+     "under13": 0.38,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -1911,7 +1840,7 @@
      "size": 22,
      "top": 18
     },
-    "colourShare": 0.006
+    "colourShare": 0.005
    },
    "consoleErrors": []
   }
@@ -1919,31 +1848,9 @@
  "findings": [
   {
    "level": "WARN",
-   "id": "contrast",
-   "width": 1440,
-   "message": "Low-contrast text: \"Practice money only. Not investment advi\" 3.8:1 needs 4.5:1; \"Practice account with pretend money, run\" 3.8:1 needs 4.5:1; \"10% cap\" 4:1 needs 4.5:1",
-   "fix": "Darken or lighten the text colour.",
-   "alsoAt": [
-    768,
-    390
-   ]
-  },
-  {
-   "level": "WARN",
-   "id": "tabular",
-   "width": 1440,
-   "message": "Only 0% of the figures use tabular numerals.",
-   "fix": "Set font-variant-numeric: tabular-nums on tables, KPIs and anything that updates, so digits keep their width.",
-   "alsoAt": [
-    768,
-    390
-   ]
-  },
-  {
-   "level": "WARN",
    "id": "panel-void",
    "width": 1440,
-   "message": "1 card(s) hold a blank band inside: 93px in \"News sources, by trust\".",
+   "message": "1 card(s) hold a blank band inside: 100px in \"News sources, by trust\".",
    "fix": "A card stretches to its neighbour only when it has content to fill. Keep a legend or a note directly under its chart (only an action or a total may sit at a stretched card's foot), let a short card keep its own height (align-items: start), and let a filtered block shrink to its rows."
   }
  ],
