@@ -14,8 +14,8 @@ export const DEFAULTS = {
   targetPositionPct: 0.07, // we size below the cap so a winner cannot drift over it
   maxHoldSessions: 3, // "sold within three trading days"
   cashReservePct: 0.05, // never run out of cash
-  maxOpenPositions: 12,
-  maxNewTradesPerDay: 8,
+  maxOpenPositions: 15,
+  maxNewTradesPerDay: 10,
   minConfidence: 0.55,
   stopLossPct: 0.025,
   takeProfitPct: 0.04,

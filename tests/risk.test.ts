@@ -36,8 +36,8 @@ describe("entry rules", () => {
     expect(checkEntry(e, base, { ...cand, sourceWeight: 0.2 }).ok).toBe(false);
   });
   it("respects the daily trade limit and open-position limit", () => {
-    expect(checkEntry(e, { ...base, newTradesToday: 8 }, cand).ok).toBe(false);
-    expect(checkEntry(e, { ...base, openCount: 12 }, cand).ok).toBe(false);
+    expect(checkEntry(e, { ...base, newTradesToday: e.maxNewTradesPerDay }, cand).ok).toBe(false);
+    expect(checkEntry(e, { ...base, openCount: e.maxOpenPositions }, cand).ok).toBe(false);
   });
   it("follows instructions: pause, block list, tighter cap", () => {
     expect(checkEntry(effective([{ paused: true }]), base, cand).ok).toBe(false);
@@ -79,5 +79,25 @@ describe("source trust", () => {
     expect(s.weight).toBeGreaterThanOrEqual(0.2);
     expect(s.weight).toBeLessThan(0.3);
     expect(s.losses).toBe(30);
+  });
+});
+
+import { DEFAULTS as D2, effective as eff2 } from "../lib/config";
+import { mustExitForTime as exitT, sessionsHeld as held2 } from "../lib/risk";
+
+describe("pilot hold schedule", () => {
+  const days = ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"];
+  const e = eff2([]);
+  it("a Monday entry is sold in the closing window of Wednesday, not before", () => {
+    expect(held2("2026-12-14", days, "2026-12-15")).toBe(1);
+    expect(exitT(e, 1, 10, true).exit).toBe(false);
+    expect(exitT(e, held2("2026-12-14", days, "2026-12-16"), 200, true).exit).toBe(false);
+    expect(exitT(e, held2("2026-12-14", days, "2026-12-16"), D2.exitWindowMinutes - 5, true).exit).toBe(true);
+  });
+  it("anything that slipped past the limit goes at once", () => {
+    expect(exitT(e, 3, 300, true).exit).toBe(true);
+  });
+  it("nothing is sold while the market is closed", () => {
+    expect(exitT(e, 3, 0, false).exit).toBe(false);
   });
 });
