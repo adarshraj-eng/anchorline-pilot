@@ -1,0 +1,37 @@
+name: loop
+# GitHub is slow to start cron schedules, so this job stays up for about 5.5 hours and calls the system every
+# 2 minutes, then starts its own successor. The cron below only restarts the chain if it ever breaks.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Call /api/tick every 2 minutes
+        env:
+          TICK_URL: ${{ secrets.TICK_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          end=$(( $(date +%s) + 19800 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            curl -sS --max-time 100 -X POST -H "Authorization: Bearer $CRON_SECRET" "$TICK_URL" | head -c 300 || true
+            echo
+            sleep 120
+          done
+      - name: Start the next loop
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run loop.yml --repo "${{ github.repository }}"
