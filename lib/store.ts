@@ -6,9 +6,11 @@ const mem = new Map<string, string>();
 
 function cfg(): { url: string; token: string } | null {
   const e = process.env;
-  const url = e.UPSTASH_REDIS_REST_URL || e.KV_REST_API_URL;
-  const token = e.UPSTASH_REDIS_REST_TOKEN || e.KV_REST_API_TOKEN;
-  return url && token ? { url: url.replace(/\/+$/, ""), token } : null;
+  // Values pasted into dashboards sometimes carry quotes, spaces or a literal \n: clean them.
+  const clean = (v?: string) => (v ?? "").replace(/\\n/g, "").replace(/^["'\s]+|["'\s]+$/g, "");
+  const url = clean(e.UPSTASH_REDIS_REST_URL || e.KV_REST_API_URL);
+  const token = clean(e.UPSTASH_REDIS_REST_TOKEN || e.KV_REST_API_TOKEN);
+  return /^https?:\/\//.test(url) && token ? { url: url.replace(/\/+$/, ""), token } : null;
 }
 
 export function storageKind(): "redis" | "memory" {
