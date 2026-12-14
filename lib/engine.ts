@@ -314,6 +314,9 @@ async function findEntries(
     else dropped.push(item.id);
   }
 
+  const day = istDate(new Date(nowIso));
+  await store.hincr(`news:${day}`, "fresh", fresh.length).catch(() => undefined);
+  await store.hincr(`news:${day}`, "tradable", valid.length).catch(() => undefined);
   const batch = valid.slice(0, 25);
   const leftover = valid.slice(25);
   const snaps = await alpaca.snapshots([...new Set(batch.map((b) => b.symbol))]).catch(() => ({}) as Awaited<ReturnType<typeof alpaca.snapshots>>);
@@ -340,9 +343,11 @@ async function findEntries(
 
   const open = trs.filter((t) => t.status === "open");
   const lessons = trs.filter((t) => t.lesson).map((t) => t.lesson as string);
+  await store.hincr(`news:${day}`, "analysed", cands.length).catch(() => undefined);
   const decision = await decide({ now: nowIso, eff, candidates: cands, held: open, weights: sources, lessons, equity });
   await store.seenNews.save([...seen, ...processed]);
   await store.setJson("news-cursor", leftover.length ? leftover[leftover.length - 1].item.time : nowIso);
+  await store.hincr(`news:${day}`, "ideas", decision.entries.length).catch(() => undefined);
   if (decision.notes) await store.log("note", decision.notes);
   res.notes.push(`analysed ${cands.length} item(s): ${decision.entries.length} idea(s), ${decision.exits.length} exit(s)`);
 
@@ -478,6 +483,30 @@ async function processInbox(res: TickResult, equity: number, cash: number, openC
 
 const REPORT_FROM_IST_MINUTES = 18 * 60 + 30; // 6:30 pm IST, ahead of the 8:00 pm IST US open
 
+/** One plain sentence on why nothing was traded, from the day counters (used only on quiet days). */
+async function quietReason(sinceIso: string, now: Date, trs: Trade[]): Promise<string> {
+  const from = istDate(new Date(sinceIso));
+  const to = istDate(now);
+  const sum = { fresh: 0, tradable: 0, analysed: 0, ideas: 0 };
+  for (const d of new Set([from, to])) {
+    const h = await store.hgetall(`news:${d}`).catch(() => ({}) as Record<string, number>);
+    sum.fresh += h.fresh ?? 0;
+    sum.tradable += h.tradable ?? 0;
+    sum.analysed += h.analysed ?? 0;
+    sum.ideas += h.ideas ?? 0;
+  }
+  const open = trs.filter((t) => t.status === "open").length;
+  const parts: string[] = [];
+  if (!sum.fresh) parts.push("the system kept watching the wires and SEC filings but no new item came in while the US market was open, so there was nothing to act on");
+  else {
+    parts.push(`it read ${sum.fresh} new news item(s); ${sum.tradable} were about a US-listed stock it could trade, and ${sum.analysed} were sent to the AI for judgement`);
+    if (sum.ideas) parts.push(`${sum.ideas} idea(s) came back but none passed the risk rules (position size, cash reserve, daily limit or confidence)`);
+    else parts.push("none was strong or specific enough to justify a trade under the pilot's rules");
+  }
+  if (open) parts.push(`${open} position(s) already open are simply being held until their sell date or their stop or target`);
+  return parts.join("; ") + ".";
+}
+
 async function maybeReport(now: Date, nowIso: string): Promise<boolean> {
   const day = istDate(now);
   if (day < "2026-12-14" || day > "2026-12-19") return false;
@@ -503,7 +532,7 @@ async function maybeReport(now: Date, nowIso: string): Promise<boolean> {
     costUsdTotal: costTotal,
     log,
     dashboardUrl: dashboardUrl(),
-    marketNote: "",
+    marketNote: await quietReason(last.at, now, trs).catch(() => ""),
   });
   if (dry()) {
     await store.log("note", `[dry run] report not sent: ${rep.subject}`);

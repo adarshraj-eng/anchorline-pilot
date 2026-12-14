@@ -42,8 +42,9 @@ export function buildReport(r: ReportInput): { subject: string; text: string; ht
   const quiet = opened.length === 0 && closed.length === 0;
   if (quiet) {
     lines.push("Nothing was bought or sold since the last report.");
-    const why = r.log.filter((l) => l.at >= r.since && (l.kind === "note" || l.kind === "skip")).slice(-4).map((l) => l.message);
-    lines.push(r.marketNote ? `Why: ${r.marketNote}` : why.length ? `Why: ${why.join(" ")}` : "Why: no news event was strong enough to justify a trade under the pilot's rules.");
+    const why = [...new Set(r.log.filter((l) => l.at >= r.since && l.kind === "skip").map((l) => l.message))].slice(-3);
+    lines.push(r.marketNote ? `Why: ${r.marketNote[0].toUpperCase()}${r.marketNote.slice(1)}` : "Why: no news event was strong enough to justify a trade under the pilot's rules.");
+    if (why.length) lines.push(`Ideas the rules turned down: ${why.join("; ")}.`);
     lines.push("");
   }
   if (opened.length) {

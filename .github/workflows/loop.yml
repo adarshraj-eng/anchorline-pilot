@@ -1,6 +1,7 @@
 name: loop
 # GitHub is slow to start cron schedules, so this job stays up for about 5.5 hours and calls the system every
-# 2 minutes, then starts its own successor. The cron below only restarts the chain if it ever breaks.
+# 2 minutes, and starts its successor after 5 hours so two loops overlap briefly (the tick lock makes that safe).
+# The hourly cron below only restarts the chain if it ever breaks; it does nothing while a loop is running.
 on:
   workflow_dispatch: {}
   schedule:
@@ -10,28 +11,33 @@ permissions:
   actions: write
   contents: read
 
-concurrency:
-  group: loop
-  cancel-in-progress: false
-
 jobs:
   loop:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
-      - name: Call /api/tick every 2 minutes
+      - name: Skip if another loop is already running (hourly restart only)
+        id: guard
+        if: github.event_name == 'schedule'
         env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --repo "${{ github.repository }}" --workflow loop.yml --status in_progress --json databaseId --jq 'length')
+          if [ "$n" -gt 1 ]; then echo "another loop is running"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Call /api/tick every 2 minutes
+        if: steps.guard.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
           TICK_URL: ${{ secrets.TICK_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          end=$(( $(date +%s) + 19800 ))
+          start=$(date +%s)
+          end=$(( start + 19800 ))
+          handed=0
           while [ "$(date +%s)" -lt "$end" ]; do
+            # hand over early (at 5 hours) so two loops overlap for a while; the tick lock makes that safe
+            if [ "$handed" = 0 ] && [ $(( $(date +%s) - start )) -gt 18000 ]; then gh workflow run loop.yml --repo "${{ github.repository }}" || true; handed=1; fi
             curl -sS --max-time 100 -X POST -H "Authorization: Bearer $CRON_SECRET" "$TICK_URL" | head -c 300 || true
             echo
             sleep 120
           done
-      - name: Start the next loop
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run loop.yml --repo "${{ github.repository }}"
