@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; }
 .dot.on { background: var(--accent); }
 
 /* ---- grid + cards ---- */
-.grid { display: grid; gap: var(--gap); grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: var(--gap); }
+.grid { align-items: start; display: grid; gap: var(--gap); grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: var(--gap); }
 .span12 { grid-column: span 12; } .span8 { grid-column: span 8; } .span7 { grid-column: span 7; } .span6 { grid-column: span 6; }
 .span5 { grid-column: span 5; } .span4 { grid-column: span 4; } .span3 { grid-column: span 3; }
 .card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; min-width: 0; }

@@ -1,6 +1,6 @@
 {
  "url": "https://anchorline-pilot-six.vercel.app",
- "at": "2026-12-14T18:21:16.052Z",
+ "at": "2026-12-14T18:22:23.981Z",
  "allow": [],
  "viewports": [
   {
@@ -28,7 +28,7 @@
     "page": {
      "height": 1538,
      "screens": 1.7,
-     "words": 417,
+     "words": 448,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -74,7 +74,7 @@
     },
     "headings": [
      {
-      "text": "$99,934.41",
+      "text": "$99,957.90",
       "words": 1,
       "chars": 10,
       "lines": 1,
@@ -162,7 +162,7 @@
       "size": 32,
       "vw": 2.2,
       "font": "Public Sans",
-      "text": "$99,934.41"
+      "text": "$99,957.90"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -173,12 +173,12 @@
      "microSamples": [],
      "upperShare": 0.01,
      "centerShare": 0.01,
-     "smallText": 17
+     "smallText": 18
     },
     "eyebrows": [
      {
       "text": "Portfolio value",
-      "above": "$99,934.41",
+      "above": "$99,957.90",
       "upper": false,
       "tracked": false,
       "mono": false,
@@ -209,12 +209,12 @@
      ],
      "textColors": [
       {
-       "color": "#ececee",
-       "share": 0.47
+       "color": "#8d9096",
+       "share": 0.45
       },
       {
-       "color": "#8d9096",
-       "share": 0.41
+       "color": "#ececee",
+       "share": 0.43
       },
       {
        "color": "#878a91",
@@ -428,13 +428,7 @@
      "panels": 7,
      "firstScreen": 6,
      "ragged": [],
-     "voids": [
-      {
-       "gap": 100,
-       "at": 682,
-       "panel": "News sources, by trust"
-      }
-     ]
+     "voids": []
     },
     "tiles": 0,
     "panels": {
@@ -479,7 +473,7 @@
     "chartHues": 2,
     "placeholders": [],
     "type": {
-     "under13": 0.41,
+     "under13": 0.45,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -529,9 +523,9 @@
      "h": 1024
     },
     "page": {
-     "height": 2684,
-     "screens": 2.6,
-     "words": 404,
+     "height": 2730,
+     "screens": 2.7,
+     "words": 435,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -577,7 +571,7 @@
     },
     "headings": [
      {
-      "text": "$99,934.89",
+      "text": "$99,965.37",
       "words": 1,
       "chars": 10,
       "lines": 1,
@@ -666,7 +660,7 @@
       "size": 32,
       "vw": 4.2,
       "font": "Public Sans",
-      "text": "$99,934.89"
+      "text": "$99,965.37"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -677,12 +671,12 @@
      "microSamples": [],
      "upperShare": 0.01,
      "centerShare": 0.01,
-     "smallText": 15
+     "smallText": 16
     },
     "eyebrows": [
      {
       "text": "Portfolio value",
-      "above": "$99,934.89",
+      "above": "$99,965.37",
       "upper": false,
       "tracked": false,
       "mono": false,
@@ -713,12 +707,12 @@
      ],
      "textColors": [
       {
-       "color": "#ececee",
-       "share": 0.48
+       "color": "#8d9096",
+       "share": 0.46
       },
       {
-       "color": "#8d9096",
-       "share": 0.42
+       "color": "#ececee",
+       "share": 0.44
       },
       {
        "color": "#878a91",
@@ -726,7 +720,7 @@
       },
       {
        "color": "#e5566f",
-       "share": 0.03
+       "share": 0.02
       },
       {
        "color": "#3fb27f",
@@ -781,7 +775,7 @@
        "count": 5,
        "iconTopped": false,
        "rounded": true,
-       "top": 1556
+       "top": 1602
       }
      ]
     },
@@ -807,9 +801,9 @@
      "w": 768,
      "h": 1024
     },
-    "pageH": 2684,
+    "pageH": 2730,
     "margins": {
-     "left": 16,
+     "left": 30,
      "right": 37
     },
     "sections": [
@@ -822,7 +816,7 @@
       "media": 0,
       "middle": 172,
       "heading": {
-       "text": "$99,934.89",
+       "text": "$99,965.37",
        "size": 32,
        "tag": "span"
       },
@@ -909,10 +903,10 @@
       "sel": "section.card.span5",
       "tag": "section",
       "top": 1348,
-      "height": 135,
-      "words": 13,
+      "height": 181,
+      "words": 43,
       "media": 0,
-      "middle": 451,
+      "middle": 0,
       "heading": {
        "text": "News sources, by trust",
        "size": 16,
@@ -931,7 +925,7 @@
      {
       "sel": "section.card.span12",
       "tag": "section",
-      "top": 1499,
+      "top": 1545,
       "height": 379,
       "words": 39,
       "media": 0,
@@ -954,7 +948,7 @@
      {
       "sel": "section.card.span12",
       "tag": "section",
-      "top": 1894,
+      "top": 1940,
       "height": 623,
       "words": 194,
       "media": 0,
@@ -1083,7 +1077,7 @@
     "chartHues": 2,
     "placeholders": [],
     "type": {
-     "under13": 0.41,
+     "under13": 0.46,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -1118,7 +1112,7 @@
     0.85,
     0.93,
     0.86,
-    0.92,
+    0.91,
     0.86
    ],
    "motion": {
@@ -1135,9 +1129,9 @@
      "h": 844
     },
     "page": {
-     "height": 3604,
+     "height": 3668,
      "screens": 4.3,
-     "words": 404,
+     "words": 435,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -1204,7 +1198,7 @@
       "kind": "heading"
      },
      {
-      "text": "$99,938.62",
+      "text": "$99,965.37",
       "words": 1,
       "chars": 10,
       "lines": 1,
@@ -1225,7 +1219,7 @@
       "kind": "heading"
      },
      {
-      "text": "-$61.38",
+      "text": "-$34.63",
       "words": 1,
       "chars": 7,
       "lines": 1,
@@ -1377,7 +1371,7 @@
       "size": 32,
       "vw": 8.2,
       "font": "Public Sans",
-      "text": "$99,938.62"
+      "text": "$99,965.37"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -1388,12 +1382,12 @@
      "microSamples": [],
      "upperShare": 0.01,
      "centerShare": 0.01,
-     "smallText": 15
+     "smallText": 16
     },
     "eyebrows": [
      {
       "text": "Portfolio value",
-      "above": "$99,938.62",
+      "above": "$99,965.37",
       "upper": false,
       "tracked": false,
       "mono": false,
@@ -1424,12 +1418,12 @@
      ],
      "textColors": [
       {
-       "color": "#ececee",
-       "share": 0.48
+       "color": "#8d9096",
+       "share": 0.46
       },
       {
-       "color": "#8d9096",
-       "share": 0.42
+       "color": "#ececee",
+       "share": 0.44
       },
       {
        "color": "#878a91",
@@ -1437,7 +1431,7 @@
       },
       {
        "color": "#e5566f",
-       "share": 0.03
+       "share": 0.02
       },
       {
        "color": "#3fb27f",
@@ -1489,7 +1483,7 @@
        "count": 5,
        "iconTopped": false,
        "rounded": true,
-       "top": 1496
+       "top": 1560
       }
      ]
     },
@@ -1519,7 +1513,7 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 3604,
+    "pageH": 3668,
     "margins": {
      "left": 16,
      "right": 37
@@ -1557,7 +1551,7 @@
       "media": 0,
       "middle": 0,
       "heading": {
-       "text": "$99,938.62",
+       "text": "$99,965.37",
        "size": 32,
        "tag": "span"
       },
@@ -1644,10 +1638,10 @@
       "sel": "section.card.span5",
       "tag": "section",
       "top": 1265,
-      "height": 135,
-      "words": 13,
+      "height": 199,
+      "words": 43,
       "media": 0,
-      "middle": 73,
+      "middle": 0,
       "heading": {
        "text": "News sources, by trust",
        "size": 16,
@@ -1666,7 +1660,7 @@
      {
       "sel": "section.card.span12",
       "tag": "section",
-      "top": 1415,
+      "top": 1479,
       "height": 403,
       "words": 39,
       "media": 0,
@@ -1689,7 +1683,7 @@
      {
       "sel": "section.card.span12",
       "tag": "section",
-      "top": 1834,
+      "top": 1898,
       "height": 1584,
       "words": 182,
       "media": 0,
@@ -1818,7 +1812,7 @@
     "chartHues": 2,
     "placeholders": [],
     "type": {
-     "under13": 0.38,
+     "under13": 0.43,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -1848,10 +1842,10 @@
  "findings": [
   {
    "level": "WARN",
-   "id": "panel-void",
-   "width": 1440,
-   "message": "1 card(s) hold a blank band inside: 100px in \"News sources, by trust\".",
-   "fix": "A card stretches to its neighbour only when it has content to fill. Keep a legend or a note directly under its chart (only an action or a total may sit at a stretched card's foot), let a short card keep its own height (align-items: start), and let a filtered block shrink to its rows."
+   "id": "tiny-text",
+   "width": 768,
+   "message": "46% of the text is under 13px.",
+   "fix": "Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks."
   }
  ],
  "images": [
