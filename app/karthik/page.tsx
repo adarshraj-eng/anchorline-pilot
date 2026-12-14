@@ -1,14 +1,14 @@
 import { BarList, Card, Count, Disclaimer, EquityChart, Kpis, PageHead, SessionStrip, TradeTable, tone } from "@/components/ui";
 import { PILOT } from "@/lib/config";
 import { etDate, istLabel } from "@/lib/time";
-import { loadView, money, pctText, stats } from "@/lib/view";
+import { loadView, money, pctText, stats, withOpenSources } from "@/lib/view";
 
 export const dynamic = "force-dynamic";
 
 export default async function Karthik() {
   const v = await loadView();
   const s = stats(v);
-  const sources = Object.entries(v.sources).sort((a, b) => b[1].weight - a[1].weight);
+  const sources = withOpenSources(v);
   return (
     <>
       <PageHead
@@ -39,7 +39,7 @@ export default async function Karthik() {
         <Card title="All trades" meta={`${v.trades.length} in total`} cls="span12"><TradeTable trades={v.trades} /></Card>
         <Card title="What it has learned about its sources" meta="trust starts at 1.00" cls="span6">
           {sources.length ? (
-            <BarList rows={sources.map(([k, x]) => ({ name: k, pct: (x.weight / 2) * 100, value: <><b>{x.weight.toFixed(2)}</b> · {x.wins}W {x.losses}L</> }))} />
+            <BarList rows={sources.map(([k, x]) => ({ name: k, pct: (x.weight / 2) * 100, value: <><b>{x.weight.toFixed(2)}</b> · {x.trades ? `${x.wins}W ${x.losses}L` : "no closed trade yet"}</> }))} />
           ) : <div className="empty">No trade has closed yet. When one does, the source behind it is scored here.</div>}
           <p className="note">A source the system trusts more gets bigger positions; one it stops trusting is dropped.</p>
         </Card>

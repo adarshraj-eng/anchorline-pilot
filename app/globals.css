@@ -9,7 +9,7 @@
   --rule: #1d1f21;
   --text: #ececee;
   --muted: #8d9096;
-  --faint: #6f7278;
+  --faint: #878a91;
   --accent: #3fb27f;
   --accent-soft: rgba(63, 178, 127, 0.14);
   --pos: #3fb27f;
@@ -29,6 +29,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 a { color: inherit; }
+table, .kpi, .bar, .sess, .facts, .status, .gauge, .chart, td, th { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 h1, h2, h3, p { margin: 0; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
@@ -164,4 +165,5 @@ footer.fine { margin-top: 36px; color: var(--faint); font-size: 12px; max-width:
   .sessions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .titlerow h1 { font-size: 22px; }
 }
+@media (max-width: 600px) { .chart text { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

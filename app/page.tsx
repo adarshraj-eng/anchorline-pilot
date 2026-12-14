@@ -1,7 +1,7 @@
 import { BarList, Card, Count, Disclaimer, EquityChart, Gauge, Kpis, PageHead, SessionStrip, TradeTable, tone } from "@/components/ui";
 import { PILOT } from "@/lib/config";
 import { etDate } from "@/lib/time";
-import { loadView, money, pctText, stats } from "@/lib/view";
+import { loadView, money, pctText, stats, withOpenSources } from "@/lib/view";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +19,7 @@ export default async function Overview() {
     ) : (
       <><b>{need} more trades</b> have to close in the {left} session{left === 1 ? "" : "s"} left, about {(need / left).toFixed(1)} a day. {s.openCount} are open now.</>
     );
-  const sources = Object.entries(v.sources).sort((a, b) => b[1].weight - a[1].weight);
+  const sources = withOpenSources(v);
   const positions = [...v.snapshot.positions].sort((a, b) => b.marketValue - a.marketValue);
   return (
     <>
@@ -55,7 +55,7 @@ export default async function Overview() {
         </Card>
         <Card title="News sources, by trust" meta="starts at 1.00" cls="span5">
           {sources.length ? (
-            <BarList rows={sources.map(([k, x]) => ({ name: k, pct: (x.weight / 2) * 100, value: <><b>{x.weight.toFixed(2)}</b> · {x.wins}W {x.losses}L</> }))} />
+            <BarList rows={sources.map(([k, x]) => ({ name: k, pct: (x.weight / 2) * 100, value: <><b>{x.weight.toFixed(2)}</b> · {x.trades ? `${x.wins}W ${x.losses}L` : "no closed trade yet"}</> }))} />
           ) : <div className="empty">No trade has closed yet. When one does, its news source is scored here and trusted more or less from then on.</div>}
         </Card>
         <Card title="The five sessions" meta="trades bought and sold per US session" cls="span12"><SessionStrip trades={v.trades} today={today} /></Card>

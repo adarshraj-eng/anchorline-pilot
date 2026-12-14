@@ -91,3 +91,10 @@ export function stats(v: View) {
     cashPct: v.snapshot.equity ? (v.snapshot.cash / v.snapshot.equity) * 100 : 100,
   };
 }
+
+/** Learned sources, plus the sources behind trades that are still open (they start at the default trust). */
+export function withOpenSources(v: View): [string, SourceStat][] {
+  const all: Record<string, SourceStat> = { ...v.sources };
+  for (const t of v.trades) if (t.status === "open" && !all[t.news.source]) all[t.news.source] = { weight: 1, wins: 0, losses: 0, totalPnlPct: 0, trades: 0 };
+  return Object.entries(all).sort((a, b) => b[1].weight - a[1].weight);
+}
