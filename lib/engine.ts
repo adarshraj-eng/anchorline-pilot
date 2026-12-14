@@ -85,6 +85,7 @@ async function run(res: TickResult) {
   const sessionDates = (cal ?? []).map((c) => c.date);
   let trs = await store.trades.all();
   trs = (await step(res, "reconcile", () => reconcile(trs, sessionDates, res))) ?? trs;
+  trs = (await step(res, "adopt", () => adoptOrphans(trs, positions, res))) ?? trs;
   for (const t of trs) {
     const p = positions.find((x) => x.symbol === t.symbol);
     if (t.status === "open" && p) t.pnlPct = +(num(p.unrealized_plpc) * 100).toFixed(2);
@@ -146,6 +147,50 @@ async function takeSnapshot(at: string): Promise<Snapshot> {
 }
 
 // ---------------------------------------------------------------- settling trades
+
+/**
+ * Safety net: if Alpaca holds a stock that one of our orders opened but our own records lack it (for example after a
+ * storage fault), rebuild the record from the order so the hold limit and the dashboard still cover it.
+ */
+async function adoptOrphans(trs: Trade[], positions: Awaited<ReturnType<typeof alpaca.positions>>, res: TickResult): Promise<Trade[]> {
+  const known = new Set(trs.filter((t) => t.status === "open").map((t) => t.symbol));
+  const orphans = positions.filter((p) => !known.has(p.symbol));
+  if (!orphans.length) return trs;
+  const orders = await alpaca.orders("status=all&limit=100&nested=true");
+  const out = [...trs];
+  for (const p of orphans) {
+    const o = orders.find((x) => x.symbol === p.symbol && x.side === "buy" && x.client_order_id.startsWith("anl-") && x.status === "filled");
+    if (!o || !o.filled_at) continue;
+    const at = o.filled_at;
+    const items = await alpaca.news(new Date(new Date(at).getTime() - 6 * 3600_000).toISOString(), 5, p.symbol, at).catch(() => []);
+    const n = items[0];
+    const stop = (o.legs ?? []).find((l) => l.stop_price);
+    const tp = (o.legs ?? []).find((l) => l.limit_price);
+    out.push({
+      id: o.client_order_id,
+      symbol: p.symbol,
+      qty: num(o.filled_qty),
+      entryPrice: num(o.filled_avg_price),
+      entryAt: at,
+      entrySession: etDate(new Date(at)),
+      orderId: o.id,
+      stopPrice: num(stop?.stop_price),
+      targetPrice: num(tp?.limit_price),
+      news: n
+        ? { id: `wire-${n.id}`, headline: n.headline, url: n.url, source: (n.source || "wire").toLowerCase(), time: n.created_at }
+        : { id: "unknown", headline: "News item not recovered", url: "", source: "unknown", time: at },
+      rationale: `Bought on the latest news for ${p.symbol} at the time of the order${n ? `: ${n.headline}` : ""}. The original written reason was lost to a storage fault and this record was rebuilt from the order.`,
+      confidence: 0.6,
+      expectedMovePct: 0,
+      sourceWeightAtEntry: 1,
+      instructionCheck: "no special instructions",
+      status: "open",
+    });
+    await store.log("note", `rebuilt the record for ${p.symbol} from its order`);
+    res.notes.push(`rebuilt the record for ${p.symbol}`);
+  }
+  return out;
+}
 
 async function closeTrade(t: Trade, price: number, at: string, reason: string, sessionDates: string[]) {
   t.status = "closed";

@@ -33,6 +33,8 @@ export type Order = {
   type?: string;
   side: string;
   legs?: Order[] | null;
+  stop_price?: string | null;
+  limit_price?: string | null;
 };
 export type Asset = { symbol: string; tradable: boolean; status: string; exchange: string; fractionable: boolean };
 export type Snapshot = { latestTrade?: { p: number }; latestQuote?: { ap: number; bp: number }; dailyBar?: { v: number } };
@@ -76,8 +78,9 @@ export const alpaca = {
     });
   },
 
-  async news(startIso: string, limit = 50): Promise<AlpacaNews[]> {
-    const r = await call<{ news: AlpacaNews[] }>(DATA, `/v1beta1/news?start=${encodeURIComponent(startIso)}&limit=${limit}&sort=desc&include_content=false`);
+  async news(startIso: string, limit = 50, symbols?: string, endIso?: string): Promise<AlpacaNews[]> {
+    const extra = (symbols ? `&symbols=${encodeURIComponent(symbols)}` : "") + (endIso ? `&end=${encodeURIComponent(endIso)}` : "");
+    const r = await call<{ news: AlpacaNews[] }>(DATA, `/v1beta1/news?start=${encodeURIComponent(startIso)}&limit=${limit}&sort=desc&include_content=false${extra}`);
     return r.news ?? [];
   },
 };
