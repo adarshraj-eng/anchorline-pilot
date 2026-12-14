@@ -59,7 +59,7 @@ export default async function Karthik() {
         </Card>
         <Card title="System log" meta="latest first" cls="span6">
           <div className="scroll"><table><thead><tr><th>When</th><th>Kind</th><th>What happened</th></tr></thead>
-            <tbody>{[...v.log].reverse().slice(0, 12).map((l, i) => (<tr key={i}><td>{istLabel(l.at)}</td><td>{l.kind}</td><td>{l.message}</td></tr>))}</tbody></table></div>
+            <tbody>{[...v.log].reverse().slice(0, 6).map((l, i) => (<tr key={i}><td>{istLabel(l.at)}</td><td>{l.kind}</td><td>{l.message}</td></tr>))}</tbody></table></div>
         </Card>
       </div>
       <Disclaimer />

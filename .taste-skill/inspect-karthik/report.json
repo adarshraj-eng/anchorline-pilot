@@ -1,6 +1,6 @@
 {
  "url": "https://anchorline-pilot-six.vercel.app/karthik",
- "at": "2026-12-14T18:22:48.952Z",
+ "at": "2026-12-14T18:24:48.979Z",
  "allow": [],
  "viewports": [
   {
@@ -11,7 +11,7 @@
    "filled": [
     0.79,
     0.85,
-    0.78
+    0.5
    ],
    "motion": {
     "elements": 10,
@@ -75,7 +75,7 @@
     },
     "headings": [
      {
-      "text": "$99,970.00",
+      "text": "$99,969.04",
       "words": 1,
       "chars": 10,
       "lines": 1,
@@ -141,7 +141,7 @@
       "size": 32,
       "vw": 2.2,
       "font": "Public Sans",
-      "text": "$99,970.00"
+      "text": "$99,969.04"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -157,7 +157,7 @@
     "eyebrows": [
      {
       "text": "Portfolio value",
-      "above": "$99,970.00",
+      "above": "$99,969.04",
       "upper": false,
       "tracked": false,
       "mono": false,
@@ -453,13 +453,13 @@
     "layout": {
      "panels": 9,
      "firstScreen": 3,
-     "ragged": [],
-     "voids": [
+     "ragged": [
       {
-       "gap": 600,
-       "at": 1891,
-       "panel": "What it costs to run"
-      },
+       "diff": 597,
+       "top": 1695
+      }
+     ],
+     "voids": [
       {
        "gap": 45,
        "at": 1552,
@@ -608,7 +608,7 @@
     },
     "headings": [
      {
-      "text": "$99,970.00",
+      "text": "$99,969.04",
       "words": 1,
       "chars": 10,
       "lines": 1,
@@ -674,7 +674,7 @@
       "size": 32,
       "vw": 4.2,
       "font": "Public Sans",
-      "text": "$99,970.00"
+      "text": "$99,969.04"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -690,7 +690,7 @@
     "eyebrows": [
      {
       "text": "Portfolio value",
-      "above": "$99,970.00",
+      "above": "$99,969.04",
       "upper": false,
       "tracked": false,
       "mono": false,
@@ -853,7 +853,7 @@
       "media": 0,
       "middle": 172,
       "heading": {
-       "text": "$99,970.00",
+       "text": "$99,969.04",
        "size": 32,
        "tag": "span"
       },
@@ -1187,7 +1187,7 @@
      "size": 22,
      "top": 18
     },
-    "colourShare": 0.005
+    "colourShare": 0.004
    },
    "consoleErrors": []
   },
@@ -1288,7 +1288,7 @@
       "kind": "heading"
      },
      {
-      "text": "$99,970.00",
+      "text": "$99,958.72",
       "words": 1,
       "chars": 10,
       "lines": 1,
@@ -1309,7 +1309,7 @@
       "kind": "heading"
      },
      {
-      "text": "-$30.00",
+      "text": "-$41.28",
       "words": 1,
       "chars": 7,
       "lines": 1,
@@ -1417,7 +1417,7 @@
       "size": 32,
       "vw": 8.2,
       "font": "Public Sans",
-      "text": "$99,970.00"
+      "text": "$99,958.72"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -1433,7 +1433,7 @@
     "eyebrows": [
      {
       "text": "Portfolio value",
-      "above": "$99,970.00",
+      "above": "$99,958.72",
       "upper": false,
       "tracked": false,
       "mono": false,
@@ -1592,7 +1592,7 @@
       "media": 0,
       "middle": 0,
       "heading": {
-       "text": "$99,970.00",
+       "text": "$99,958.72",
        "size": 32,
        "tag": "span"
       },
@@ -1934,6 +1934,13 @@
  "findings": [
   {
    "level": "WARN",
+   "id": "ragged-row",
+   "width": 1440,
+   "message": "1 pair(s) of cards in one row end at different heights (by 597px).",
+   "fix": "Cards that share a row share a bottom edge: balance them by their content (the same number of rows, a block of similar height beside it), or stack them. In testing, ragged rows were marked down every time."
+  },
+  {
+   "level": "WARN",
    "id": "below-fold",
    "width": 1440,
    "message": "Only 3 of 9 blocks start on the first 1440px screen.",
@@ -1943,7 +1950,7 @@
    "level": "WARN",
    "id": "panel-void",
    "width": 1440,
-   "message": "2 card(s) hold a blank band inside: 600px in \"What it costs to run\", 45px in \"Instructions received\".",
+   "message": "1 card(s) hold a blank band inside: 45px in \"Instructions received\".",
    "fix": "A card stretches to its neighbour only when it has content to fill. Keep a legend or a note directly under its chart (only an action or a total may sit at a stretched card's foot), let a short card keep its own height (align-items: start), and let a filtered block shrink to its rows."
   }
  ],
