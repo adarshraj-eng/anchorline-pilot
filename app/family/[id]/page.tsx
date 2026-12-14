@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Disclaimer, EquityChart, Stat, TradeTable, tone } from "@/components/ui";
+import { Card, Count, Disclaimer, EquityChart, Kpis, PageHead, TradeTable, tone } from "@/components/ui";
 import { PILOT } from "@/lib/config";
-import { family, loadView, money, pctText, signed } from "@/lib/view";
+import { family, loadView, pctText } from "@/lib/view";
 
 export const dynamic = "force-dynamic";
 
@@ -19,19 +19,24 @@ export default async function FamilyPage(props: PageProps<"/family/[id]">) {
   const realised = closed.reduce((s, t) => s + (t.pnl ?? 0), 0) * share;
   return (
     <>
-      <div className="hero">
-        <p><Link href="/families">All families</Link></p>
-        <h1>{f.name}</h1>
-        <p>Your family owns {f.sharePct.toFixed(1)}% of the pilot portfolio. Everything below is your share.</p>
+      <PageHead
+        title={f.name}
+        sub={<>Your family owns <b>{f.sharePct.toFixed(1)}%</b> of the pilot portfolio. Everything below is your share. <Link href="/families" style={{ borderBottom: "1px solid var(--accent)" }}>All families</Link></>}
+        marketOpen={v.lastTick?.marketOpen}
+        checked={v.lastTick?.at}
+      />
+      <Kpis
+        items={[
+          { label: "Your value now", lead: true, value: <Count value={now} dp={2} prefix="$" />, sub: `put in $${put.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
+          { label: "Gain or loss", value: <Count value={now - put} dp={2} prefix="$" sign />, cls: tone(now - put), sub: pctText(((now - put) / put) * 100) },
+          { label: "From finished trades", value: <Count value={realised} dp={2} prefix="$" sign />, cls: tone(realised), sub: `${closed.length} trade(s) closed` },
+          { label: "Stocks held", value: <Count value={v.snapshot.positions.length} /> },
+        ]}
+      />
+      <div className="grid">
+        <Card title="Your value over time" cls="span12"><EquityChart history={scaled} start={put} /></Card>
+        <Card title="Trades made with your money" meta="share counts are your fraction of each trade" cls="span12"><TradeTable trades={v.trades} share={share} /></Card>
       </div>
-      <section className="grid g4">
-        <Stat label="Your value now" value={money(now)} sub={`put in ${money(put, 0)}`} />
-        <Stat label="Gain or loss" value={signed(now - put)} sub={pctText(((now - put) / put) * 100)} tone={tone(now - put)} />
-        <Stat label="Gain from finished trades" value={signed(realised)} sub={`${closed.length} trade(s) closed`} tone={tone(realised)} />
-        <Stat label="Held right now" value={String(v.snapshot.positions.length)} sub="stocks" />
-      </section>
-      <section><h2>Your value over time</h2><EquityChart history={scaled} start={put} /></section>
-      <section><h2>Trades made with your money</h2><TradeTable trades={v.trades} share={share} /><p className="note">Share counts are your family&apos;s fraction of each trade.</p></section>
       <Disclaimer />
     </>
   );

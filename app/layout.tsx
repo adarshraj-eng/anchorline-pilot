@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Motion } from "@/components/Motion";
+import { Shell } from "@/components/Shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,19 +11,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+      </head>
       <body>
-        <header className="top">
-          <div className="wrap">
-            <Link href="/" className="brand">Anchorline pilot</Link>
-            <nav>
-              <Link href="/karthik">Karthik: every trade</Link>
-              <Link href="/anand">Mr Anand: summary</Link>
-              <Link href="/families">Families</Link>
-              <Link href="/api/state">Data (JSON)</Link>
-            </nav>
-          </div>
-        </header>
-        <main className="wrap">{children}</main>
+        <Shell>
+          <Motion>{children}</Motion>
+        </Shell>
       </body>
     </html>
   );
