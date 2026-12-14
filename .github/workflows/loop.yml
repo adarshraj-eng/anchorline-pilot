@@ -3,7 +3,14 @@ name: loop
 # 2 minutes, and starts its successor after 5 hours so two loops overlap briefly (the tick lock makes that safe).
 # The hourly cron below only restarts the chain if it ever breaks; it does nothing while a loop is running.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      run_seconds:
+        description: how long this loop stays up
+        default: "19800"
+      handover_seconds:
+        description: when it starts its successor
+        default: "18000"
   schedule:
     - cron: "17 * * * *"
 
@@ -32,11 +39,13 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           start=$(date +%s)
-          end=$(( start + 19800 ))
+          run=${{ github.event.inputs.run_seconds || 19800 }}
+          hand=${{ github.event.inputs.handover_seconds || 18000 }}
+          end=$(( start + run ))
           handed=0
           while [ "$(date +%s)" -lt "$end" ]; do
             # hand over early (at 5 hours) so two loops overlap for a while; the tick lock makes that safe
-            if [ "$handed" = 0 ] && [ $(( $(date +%s) - start )) -gt 18000 ]; then gh workflow run loop.yml --repo "${{ github.repository }}" || true; handed=1; fi
+            if [ "$handed" = 0 ] && [ $(( $(date +%s) - start )) -gt $hand ]; then gh workflow run loop.yml --repo "${{ github.repository }}" || true; handed=1; fi
             curl -sS --max-time 100 -X POST -H "Authorization: Bearer $CRON_SECRET" "$TICK_URL" | head -c 300 || true
             echo
             sleep 120

@@ -484,7 +484,7 @@ async function processInbox(res: TickResult, equity: number, cash: number, openC
 const REPORT_FROM_IST_MINUTES = 18 * 60 + 30; // 6:30 pm IST, ahead of the 8:00 pm IST US open
 
 /** One plain sentence on why nothing was traded, from the day counters (used only on quiet days). */
-async function quietReason(sinceIso: string, now: Date, trs: Trade[]): Promise<string> {
+export async function quietReason(sinceIso: string, now: Date, trs: Trade[]): Promise<string> {
   const from = istDate(new Date(sinceIso));
   const to = istDate(now);
   const sum = { fresh: 0, tradable: 0, analysed: 0, ideas: 0 };
@@ -497,7 +497,7 @@ async function quietReason(sinceIso: string, now: Date, trs: Trade[]): Promise<s
   }
   const open = trs.filter((t) => t.status === "open").length;
   const parts: string[] = [];
-  if (!sum.fresh) parts.push("the system kept watching the wires and SEC filings but no new item came in while the US market was open, so there was nothing to act on");
+  if (!sum.fresh) parts.push("the system kept watching the wires and SEC filings but no new item came in since the last report, so there was nothing to act on");
   else {
     parts.push(`it read ${sum.fresh} new news item(s); ${sum.tradable} were about a US-listed stock it could trade, and ${sum.analysed} were sent to the AI for judgement`);
     if (sum.ideas) parts.push(`${sum.ideas} idea(s) came back but none passed the risk rules (position size, cash reserve, daily limit or confidence)`);
