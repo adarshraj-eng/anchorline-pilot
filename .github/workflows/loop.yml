@@ -8,6 +8,9 @@ on:
       run_seconds:
         description: how long this loop stays up
         default: "19800"
+      guard:
+        description: stand down if another loop is running (used to test the hourly restart)
+        default: "false"
       handover_seconds:
         description: when it starts its successor
         default: "18000"
@@ -25,12 +28,13 @@ jobs:
     steps:
       - name: Skip if another loop is already running (hourly restart only)
         id: guard
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event.inputs.guard == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          n=$(gh run list --repo "${{ github.repository }}" --workflow loop.yml --status in_progress --json databaseId --jq 'length')
-          if [ "$n" -gt 1 ]; then echo "another loop is running"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          others=$(gh run list --repo "${{ github.repository }}" --workflow loop.yml --limit 30 --json databaseId,status --jq '[.[] | select(.status != "completed" and .databaseId != ${{ github.run_id }})] | length')
+          echo "other unfinished loop runs: [$others]"
+          if [ -n "$others" ] && [ "$others" -ge 1 ]; then echo "another loop is running, this one stands down"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - name: Call /api/tick every 2 minutes
         if: steps.guard.outputs.skip != '1'
         env:
