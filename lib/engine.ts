@@ -3,7 +3,7 @@
 // A lock stops two ticks overlapping, and every step is wrapped so one failure never stops the rest.
 
 import { alpaca, num, type Order } from "./alpaca";
-import { effective, PILOT, type Effective } from "./config";
+import { DEFAULTS, effective, PILOT, type Effective } from "./config";
 import { decide, nameMatches, resolveAssets, type Candidate } from "./decide";
 import { parseInstruction } from "./instructions";
 import { mailConfigured, readInbox, sendMail } from "./mail";
@@ -101,6 +101,16 @@ async function run(res: TickResult) {
       if (!why.exit && (pilotOver || (lastDay && minutesToClose <= eff.exitWindowMinutes))) why = { exit: true, reason: "end of the pilot, closing everything" };
       if (why.exit) await step(res, `exit ${t.symbol}`, () => exitTrade(t, why.reason, sessionDates, todayET, res));
     }
+  }
+
+  // 3b. Catch-up: every open position is sold by the end of the pilot, so closed + open is what will have completed.
+  // If that is short of the 20 required on the last two sessions, loosen the confidence bar a little and allow a few
+  // more entries a day. Never overrides a limit the client set by email.
+  const completed = trs.filter((x) => x.status === "closed").length + trs.filter((x) => x.status === "open").length;
+  if (todayET >= "2026-12-17" && !pilotOver && completed < PILOT.minCompletedTrades && eff.minConfidence === DEFAULTS.minConfidence && eff.maxNewTradesPerDay === DEFAULTS.maxNewTradesPerDay) {
+    eff = { ...eff, minConfidence: 0.45, maxNewTradesPerDay: eff.maxNewTradesPerDay + 5 };
+    res.notes.push(`catch-up mode: ${completed} of ${PILOT.minCompletedTrades} trades will have completed, loosening the confidence bar to 0.45`);
+    await store.log("note", `catch-up mode on: ${completed} of ${PILOT.minCompletedTrades} required trades on track`);
   }
 
   // 4. Look for new trades.

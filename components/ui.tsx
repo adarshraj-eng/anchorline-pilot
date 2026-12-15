@@ -202,5 +202,5 @@ export function SessionStrip({ trades, today }: { trades: Trade[]; today: string
 }
 
 export function Disclaimer() {
-  return <footer className="fine">Practice account with pretend money, run as a learning exercise. Nothing here is investment advice. The 14 families and their shares are illustrative.</footer>;
+  return <footer className="fine">Practice account with pretend money, run as a learning exercise. Nothing here is investment advice. The 14 families and their shares are illustrative. The pilot went live late on 14 Dec, after the US open.</footer>;
 }
