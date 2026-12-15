@@ -101,3 +101,12 @@ describe("pilot hold schedule", () => {
     expect(exitT(e, 3, 0, false).exit).toBe(false);
   });
 });
+
+import { publisher } from "../lib/news";
+describe("publisher", () => {
+  it("uses the link's domain, then the feed name", () => {
+    expect(publisher("https://www.marketscreener.com/news/x", "fiscal.ai")).toBe("marketscreener.com");
+    expect(publisher("not a url", "Fiscal.AI")).toBe("fiscal.ai");
+    expect(publisher(undefined, undefined)).toBe("wire");
+  });
+});

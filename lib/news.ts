@@ -23,7 +23,7 @@ export async function wireNews(sinceIso: string): Promise<NewsItem[]> {
     .map((n) => ({
       id: `wire-${n.id}`,
       time: n.created_at,
-      source: (n.source || "wire").toLowerCase(),
+      source: publisher(n.url, n.source),
       headline: strip(n.headline),
       summary: strip(n.summary || "").slice(0, 500),
       url: n.url,
@@ -98,4 +98,20 @@ export async function collectNews(sinceIso: string): Promise<{ items: NewsItem[]
   ]);
   const items = [...wire, ...edgar].sort((a, b) => (a.time < b.time ? 1 : -1));
   return { items, errors };
+}
+
+/**
+ * The feed (for example fiscal.ai) only carries other people's articles, so trust is learned per publisher, taken from the
+ * link's domain (marketscreener.com, businesswire.com, barchart.com). Falls back to the feed's own name.
+ */
+export function publisher(url: string | undefined, feed: string | undefined): string {
+  try {
+    if (url) {
+      const host = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+      if (host) return host;
+    }
+  } catch {
+    /* fall through */
+  }
+  return (feed || "wire").toLowerCase();
 }
